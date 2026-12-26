@@ -1,0 +1,12 @@
+version: 2
+updates:
+  # This stdlib-only Python repository has no installable Python dependencies.
+  # Maintain its existing CI actions without introducing a second npm updater.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 3
+    groups:
+      actions-minor-patch:
+        update-types: [minor, patch]
